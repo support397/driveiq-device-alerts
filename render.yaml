@@ -1,0 +1,43 @@
+services:
+  - type: cron
+    name: fuelark-device-alert-monitor
+    runtime: node
+    plan: starter
+    region: singapore
+    schedule: "*/5 * * * *"
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SQL_SERVER
+        sync: false
+      - key: SQL_PORT
+        value: "1433"
+      - key: SQL_DATABASE
+        value: TeltonikaDB
+      - key: SQL_USER
+        sync: false
+      - key: SQL_PASSWORD
+        sync: false
+      - key: SQL_ENCRYPT
+        value: "true"
+      - key: SQL_TRUST_SERVER_CERTIFICATE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM_NAME
+        value: "DriveIQ Private Limited"
+      - key: DRY_RUN
+        value: "true"
+      - key: IO66_DIVISOR
+        value: "1000"
+      - key: BATTERY_CONTINUOUS_MINUTES
+        value: "5"
+      - key: SENSOR_CONTINUOUS_MINUTES
+        value: "60"
+      - key: NETWORK_OFFLINE_HOURS
+        value: "24"
+

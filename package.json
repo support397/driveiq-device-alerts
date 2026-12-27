@@ -1,0 +1,20 @@
+{
+  "name": "fuelark-device-alert-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone scheduled Fuelark device alert monitor",
+  "type": "module",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dry-run": "node src/index.js --dry-run",
+    "test": "node --test test/*.test.js",
+    "check-db": "node src/check-db.js"
+  },
+  "dependencies": {
+    "mssql": "^11.0.3",
+    "nodemailer": "^7.0.10"
+  }
+}
